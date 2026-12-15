@@ -8,6 +8,12 @@
 > Documento vivo. A fonte de verdade dos requisitos é `docs/requisitos.md` e a da
 > stack é `docs/adr/0001-stack.md`. Quando divergirem, o erro está aqui e deve ser
 > corrigido neste arquivo.
+>
+> **Replanejamento de 15 / 12 / 2026:** o desenvolvimento passou a ser por um MVP
+> de exibição com dados fictícios, seguido de incrementos. As funcionalidades da
+> seção 3 descrevem a versão completa; a fase em que cada requisito entra está em
+> `docs/requisitos.md`, seção 5, e os marcos em
+> `docs/processo-de-desenvolvimento.md`, seção 2.
 
 ## 1. Stack Tecnológica
 
@@ -97,7 +103,8 @@ o trabalho indicado.
 | PA-02 | Idade mínima dos alunos e como o consentimento do responsável é coletado hoje | LGPD-03 e o cadastro de aluno (RF-10) |
 | PA-03 | Licença definitiva do projeto | Publicação do repositório |
 | PA-04 | Quem é o encarregado de dados (DPO) | LGPD-09 e a política de privacidade |
-| PA-05 | Provedor de deploy e provedor de e-mail transacional | RF-01 (recuperação de senha) e o marco de produção |
+| PA-05 | Provedor de deploy e provedor de e-mail transacional | RF-01 (recuperação de senha) e o Portão |
+| PA-07 | A partir de quando a academia quer usar dados reais de alunos | O prazo do Portão |
 
 Além disso, cinco premissas do briefing seguem **não confirmadas** pelo cliente e
 estão listadas em `docs/requisitos.md`. Se qualquer uma for negada, os requisitos
@@ -140,6 +147,9 @@ derivados mudam antes do desenvolvimento.
   turma não pode reescrever as aulas já realizadas nem as chamadas já feitas.
 - **Dependências:** RF-11 e RF-12 (cadastro de turmas e matrículas); definição de
   fuso horário da aplicação (America/Fortaleza).
+- **Faseamento:** no MVP só existem a turma, os horários semanais e a matrícula
+  com data de início e de fim, o suficiente para exibir a grade. As aulas por data
+  e a decisão abaixo (#13) ficam para o incremento de Presença.
 - **Riscos técnicos conhecidos:** decidir entre materializar as aulas no banco ou
   calcular a agenda por regra de recorrência — materializar facilita a chamada e
   o histórico, calcular evita lixo no banco; a escolha errada aparece tarde.

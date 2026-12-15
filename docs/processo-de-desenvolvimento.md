@@ -3,7 +3,7 @@
 - Tech Lead: João Filho
 - Equipe Responsável: Equipe 01
 - Vigente desde: 20 / 09 / 2026
-- Atualizado em: 16 / 10 / 2026
+- Atualizado em: 15 / 12 / 2026
 
 Este documento define como o trabalho é quebrado, acompanhado e considerado
 pronto. O conteúdo técnico do projeto está em `docs/documento-do-projeto.md`.
@@ -34,29 +34,65 @@ print ou log pode conter dado real de aluno. Dados de teste são sempre fictíci
 
 ## 2. Marcos (milestones)
 
-A ordem não é sugestão: cada marco depende do anterior. O M1 antes do M0 força
-refazer o user model; o M4 antes do M3 não tem aula sobre a qual fazer chamada.
+**Replanejado em 15 / 12 / 2026.** O plano anterior era uma cascata de nove
+marcos (M0 a M8): a primeira tela de uso só aparecia no M3. Ele foi trocado por
+um **MVP de exibição** entregue o quanto antes, seguido de **incrementos** que
+acrescentam funcionalidade às telas que já existem. As issues antigas foram
+reaproveitadas, não descartadas: a maior parte delas é pré-requisito de qualquer
+tela. O recorte de cada issue está em `docs/replanejamento-mvp/README.md`.
 
-| Marco | Nome | Entrega | Requisitos |
-| :--- | :--- | :--- | :--- |
-| **M0** | Fundação | Projeto Django rodando, custom user model, convenções de código, licença, lint e testes no CI | RNF-02, RNF-04, RNF-08, RNF-09 |
-| **M1** | Autenticação e papéis | Os três papéis entram e enxergam apenas o que lhes cabe, sobre um layout base responsivo | RF-01, RF-02, RF-14, RNF-01, RNF-03 |
-| **M2** | Cadastros do administrador | Alunos, professores, turmas e matrículas | RF-10, RF-11, RF-12 |
-| **M3** | Agenda | Aluno vê sua semana; professor vê suas turmas e alunos | RF-03, RF-06 |
-| **M4** | Presença | Chamada do professor e histórico de frequência do aluno | RF-07, RF-04 |
-| **M5** | Evolução | Avaliações e observações — **bloqueado por PA-01** | RF-08, RF-09, RF-05 |
-| **M6** | Relatórios | Frequência por turma e por período | RF-13 |
-| **M7** | LGPD | Consentimento, aceite datado, exclusão lógica, anonimização, auditoria | LGPD-01 a LGPD-09 |
-| **M8** | Produção | Deploy, HTTPS, backup, log de erros, provedor de e-mail real | RNF-05, RNF-06, RNF-07, RNF-10 |
+### 2.1. MVP - Vitrine (dados fictícios)
 
-**M7 não é uma etapa final.** Os requisitos de LGPD que afetam modelagem
-(LGPD-01, LGPD-02, LGPD-03, LGPD-06) entram junto com o M2, quando as tabelas de
-aluno nascem. O M7 agrupa o que sobra: telas, textos, rotinas e auditoria.
+Os três papéis entram com e-mail e senha e veem telas **somente leitura**:
 
-**O backlog é criado marco a marco.** As issues de um marco só são escritas
-quando ele está perto de começar. Hoje existem as do M0, M1 e M2, mais uma do M8
-que depende do cliente. Escrever 40 issues agora produziria 40 issues
-desatualizadas na primeira semana.
+- o **aluno** vê a própria agenda semanal (RF-03);
+- o **professor** vê as próprias turmas e os alunos de cada uma (RF-06);
+- o **administrador** cadastra pessoas, turmas e matrículas pelo **Django admin**
+  (RF-10, RF-11, RF-12), sem telas próprias.
+
+Tudo roda com **dados fictícios**, carregados por um comando de gerenciamento.
+O que fica de fora de propósito: aulas por data, chamada, recuperação de senha
+por e-mail, edição dos próprios dados e relatórios.
+
+O que **não** foi cortado, apesar da pressa: login por e-mail no user model
+(#8), autorização por papel na view (#3) e a LGPD de modelagem da #1. Os dados
+reais vão entrar nessas mesmas tabelas, e corrigir isso depois custa migração de
+dados.
+
+### 2.2. Portão - Antes de dados reais
+
+O MVP vai receber alunos reais com o tempo, primeiro em teste. Para a LGPD,
+**dado de uma pessoa real é dado pessoal mesmo em teste**, e a academia tem
+alunos menores. Por isso, nenhum dado real entra antes deste marco estar
+concluído: LGPD-01 a LGPD-09, deploy com HTTPS, `DEBUG=False`, backup com
+restauração testada e log de erros.
+
+O Portão **não depende dos incrementos**. Ele vira prioridade no momento em que a
+academia quiser usar dados reais, e esse prazo é uma das perguntas da #18.
+
+### 2.3. Incrementos
+
+Cada incremento acrescenta comportamento às telas do MVP. A ordem abaixo é a
+recomendada, não obrigatória, com exceção de Relatórios, que depende de Presença.
+
+| Marco | Entrega | Requisitos |
+| :--- | :--- | :--- |
+| **Inc. 1 - Presença** | Aulas por data (ADR #13), chamada na tela de turmas do professor, histórico e frequência na tela do aluno | RF-07, RF-04 |
+| **Inc. 2 - Evolução** | Avaliações e observações — **bloqueado pela PA-01** | RF-08, RF-09, RF-05 |
+| **Inc. 3 - Conta do usuário** | Recuperação de senha por e-mail, edição dos próprios dados, provedor de e-mail real | RF-01 (recuperação), RF-02 |
+| **Inc. 4 - Relatórios** | Frequência por turma e período. Depende do Inc. 1 | RF-13 |
+| **Inc. 5 - Cadastros por telas próprias** | Só se o Django admin não bastar para a academia | RF-10, RF-11, RF-12 |
+
+### 2.4. Regras que continuam valendo
+
+- **Os requisitos de LGPD que afetam modelagem** (LGPD-01, LGPD-02, LGPD-06)
+  entram quando a tabela nasce, não depois.
+- **O backlog continua sendo escrito marco a marco.** O MVP e o Portão já têm
+  issues; os incrementos ganham issues quando estiverem perto de começar.
+- **Os marcos foram renomeados, não recriados**, para preservar o histórico. A
+  correspondência é: M0 → MVP; M1 → Inc. 1; M2 → Inc. 2; M3 → Inc. 3;
+  M4 → Inc. 4; M5 → Inc. 5; M6 → Portão. O M7 e o M8 ficaram vazios e foram
+  removidos (o conteúdo deles está no Portão e no Inc. 3).
 
 ## 3. Rótulos (labels)
 
@@ -94,7 +130,7 @@ abertas e nenhuma entregue, que é o modo de falha mais comum em equipe pequena.
 Outros campos do quadro:
 
 - **Priority** — `P0` (trava outra pessoa ou está quebrado em produção), `P1`
-  (escopo do MVP), `P2` (desejável, pode sair do MVP)
+  (MVP - Vitrine ou Portão), `P2` (incrementos)
 - **Size** — `XS`, `S`, `M`, `L`, `XL`, preenchido por quem vai fazer a issue ao
   puxá-la para Ready. `L` e `XL` significam quebrar em issues menores
 - **Milestone** — o marco, campo nativo do GitHub; use-o para agrupar o quadro
@@ -125,7 +161,7 @@ para acompanhar a frequência da turma.
 - [ ] Nenhum segredo, nenhum `print` ou log de depuração
 
 ## Dependências
-Depende de #13 (decisão de modelagem das aulas)
+Depende de #13 (decisão de modelagem das aulas, Inc. 1)
 ```
 
 O critério de aceite é escrito **antes** de começar. Issue sem critério de aceite
@@ -166,9 +202,12 @@ issue entrega model, regra de negócio, view, template e teste, e tem um dono.
 
 | Dev | Fatia | Issues hoje |
 | :--- | :--- | :--- |
-| **João** (Tech Lead) | Fundação e núcleo de segurança | #9, #8, #10, #11, #3, #1 |
-| **Enzo** | Entrada e interface | #6, #12, #5, #2, #4 |
-| **Davi** | Domínio de turmas | #13, #14 |
+| **João** (Tech Lead) | Fundação e núcleo de segurança | #8, #10, #11, #3, #1 |
+| **Enzo** | Entrada e interface | #6, #12, #5, agenda do aluno |
+| **Davi** | Domínio de turmas | #14, matrícula, turmas do professor |
+
+Sugestão para as issues novas do MVP, a confirmar na revisão do quadro. A #13,
+a #2 e a #4 saíram do MVP e voltam para alguém quando o incremento começar.
 
 Regras para três pessoas trabalharem em paralelo sem se atropelar:
 
@@ -178,8 +217,8 @@ Regras para três pessoas trabalharem em paralelo sem se atropelar:
 - **Arquivos compartilhados são pontos quentes:** `settings.py`, o `urls.py` raiz
   e o `base.html`. Mudança neles é pequena, sai em PR próprio e é revisada rápido
 - **Respeitar as dependências:** o Davi só inicia o modelo de Turma (#14) depois
-  que a decisão de modelagem (#13) estiver aceita. Ninguém pega issue
-  `aguarda-cliente`
+  da resposta da academia sobre turmas com horário fixo semanal (#18). A #13 não
+  bloqueia mais a #14. Ninguém pega issue `aguarda-cliente`
 - **O Tech Lead também desenvolve.** Por isso a revisão de PR é obrigatória em
   todas as direções: os PRs dele também são aprovados por outro dev
 
@@ -202,7 +241,7 @@ Criar a issue e pô-la no quadro (substitua `N` pelo número da issue criada):
 ```bash
 gh issue create --repo Big-Space-Creative/365gym \
   --title "..." --body-file corpo.md \
-  --milestone "M2 - Cadastros do administrador" --label feat --label area:turmas
+  --milestone "MVP - Vitrine (dados fictícios)" --label feat --label area:turmas
 
 gh project item-add 8 --owner Big-Space-Creative \
   --url https://github.com/Big-Space-Creative/365gym/issues/N
@@ -216,42 +255,61 @@ linha de comando já corrompeu issues deste projeto. Prefira a interface web ou
 
 ## 11. Backlog atual
 
-Retrato de 16 / 10 / 2026. A fonte da verdade é o quadro; esta tabela serve para
-leitura sem sair do repositório.
+Retrato de 15 / 12 / 2026, depois do replanejamento. A fonte da verdade é o
+quadro; esta tabela serve para leitura sem sair do repositório. As issues novas
+ainda não têm número: ver `docs/replanejamento-mvp/`.
 
 A numeração **não segue a ordem de execução**: as issues mudaram de número quando
-o repositório foi transferido para a organização. A ordem está nos marcos e no
-quadro.
+o repositório foi transferido para a organização.
 
-| # | Marco | Issue | Dono | Prioridade |
-| :-- | :-- | :--- | :--- | :--- |
-| 9 | M0 | Esqueleto do projeto Django com configuração por ambiente | João | P0 |
-| 8 | M0 | Custom user model com papel e login por e-mail | João | P0 |
-| 10 | M0 | Convenções de código e ADR de arquitetura da aplicação | João | P0 |
-| 11 | M0 | Definir e aplicar a licença open source (PA-03) | João | P1 |
-| 6 | M0 | CI no GitHub Actions, proteção da `main` e modelos de PR e issue | Enzo | P0 |
-| 3 | M1 | Mecanismo reutilizável de autorização por papel (RNF-03) | João | P0 |
-| 12 | M1 | Layout base responsivo e navegação por papel | Enzo | P1 |
-| 5 | M1 | Login e logout por e-mail e senha (RF-01) | Enzo | P1 |
-| 2 | M1 | Edição dos próprios dados e troca de senha (RF-02) | Enzo | P1 |
-| 4 | M1 | Recuperação de senha por e-mail (RF-01) | Enzo | P1 |
-| 13 | M2 | Decisão de modelagem: aulas materializadas ou calculadas | Davi | P1 |
-| 14 | M2 | Turma com professor, capacidade e horários semanais (RF-11) | Davi | P1 |
-| 1 | M2 | Perfis de Aluno e Professor com exclusão lógica (RF-10, LGPD) | João | P1 |
-| 15 | M2 | Responsável legal e consentimento de menor (LGPD-03) — `aguarda-cliente` | — | P1 |
-| 16 | M2 | Cadastro de alunos e professores pelo administrador (RF-10) | — | P1 |
-| 17 | M8 | Provedor de e-mail real em produção (PA-05) — `aguarda-cliente` | — | P2 |
+### MVP - Vitrine (dados fictícios)
+
+| # | Issue | Dono | Prioridade |
+| :-- | :--- | :--- | :--- |
+| 9 | Esqueleto do projeto Django com configuração por ambiente — **feita** | João | — |
+| 18 | Confirmar premissas e perguntas abertas com a academia — `aguarda-cliente` | João | P0 |
+| 8 | Custom user model com papel e login por e-mail | João | P0 |
+| 6 | CI no GitHub Actions, proteção da `main` e modelos de PR e issue | Enzo | P0 |
+| 10 | Convenções de código e ADR de arquitetura (enxuta) | João | P0 |
+| 3 | Mecanismo reutilizável de autorização por papel (RNF-03) | João | P1 |
+| 12 | Layout base responsivo e navegação por papel | Enzo | P1 |
+| 5 | Login e logout por e-mail e senha (RF-01) | Enzo | P1 |
+| 1 | Perfis de Aluno e Professor com exclusão lógica (RF-10, LGPD) | João | P1 |
+| 16 | Cadastro de alunos e professores pelo Django admin (RF-10) | — | P1 |
+| 14 | Turma com professor, capacidade e horários semanais (RF-11) | Davi | P1 |
+| nova | Matrícula de alunos em turmas pelo Django admin (RF-12) | — | P1 |
+| nova | Agenda semanal do aluno, somente leitura (RF-03) | — | P1 |
+| nova | Turmas do professor com lista de alunos, somente leitura (RF-06) | — | P1 |
+| nova | Comando de carga de dados fictícios para a demonstração | — | P1 |
+| 11 | Definir e aplicar a licença open source (PA-03) | João | P2 |
+
+### Portão - Antes de dados reais
+
+| # | Issue | Prioridade |
+| :-- | :--- | :--- |
+| nova | Portão: checklist obrigatório antes do primeiro aluno real — `aguarda-cliente` | P1 |
+| 15 | Responsável legal e consentimento de menor (LGPD-03) — `aguarda-cliente` | P1 |
+
+### Incrementos
+
+| # | Marco | Issue | Prioridade |
+| :-- | :-- | :--- | :--- |
+| 13 | Inc. 1 | Decisão de modelagem: aulas materializadas ou calculadas | P2 |
+| 2 | Inc. 3 | Edição dos próprios dados e troca de senha (RF-02) | P2 |
+| 4 | Inc. 3 | Recuperação de senha por e-mail (RF-01) | P2 |
+| 17 | Inc. 3 | Provedor de e-mail real em produção (PA-05) — `aguarda-cliente` | P2 |
 
 A issue #7 (configuração por ambiente) foi absorvida pela #9 e está fechada.
 
-Ordem de execução dentro do que já está escrito:
+### Ordem de execução do MVP
 
-1. **M0 é sequencial para o João:** #9 → #8. A #10 e a #11 podem andar em paralelo.
-2. **A CI (#6) pode começar já**, mas só vira check obrigatório depois que o
-   `ruff` estiver limpo na `main` (parte da #9).
-3. **A #13 (decisão de aulas, Davi) não depende de nada e pode começar já.**
-   Depois da #8, abrem em paralelo a #3 (João) e a #12 (Enzo).
-4. **A #5 (login) depende da #12 e da #8**, e a #2 depende da #5.
-5. **A #14 (Turma) depende da decisão da #13.**
-6. **A #15 e a #17 esperam o cliente** (PA-02 e PA-05); a #16 espera a #1, a #12
-   e a #3.
+1. **Já:** a #18 com a academia (a premissa de turmas com horário fixo é a
+   única que bloqueia o MVP) e a #8 (João). A #6, a #10 e a #11 em paralelo.
+2. **Depois da #8:** a #3 (João), a #12 (Enzo), a #1 (João) e a #14 (Davi, se a
+   #18 confirmar a premissa de turmas).
+3. **Depois da #12 e da #3:** a #5 (login).
+4. **Depois da #1 e da #14:** a #16 e a matrícula.
+5. **Depois da matrícula:** o comando de dados fictícios e, em paralelo, as duas
+   telas de exibição (agenda do aluno e turmas do professor).
+6. **MVP pronto:** login dos três papéis, telas de exibição e Django admin
+   rodando com dados fictícios.
