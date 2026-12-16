@@ -3,14 +3,14 @@
 Data: 2026-12-15. Contexto e regras novas em `docs/processo-de-desenvolvimento.md`, seção 2.
 
 Esta pasta guarda a reorganização do backlog no GitHub: o recorte de cada issue,
-os corpos novos e um script que aplica tudo. Pode ser apagada depois que o
-script rodar e o quadro estiver conferido.
+os corpos novos e o script que aplicou tudo.
 
-## Por que existe um script
+**Aplicado em 2026-12-16.** Issues novas: #20 a #24. Os marcos M7 e M8 foram
+removidos. Pode ser apagada depois que o quadro estiver conferido.
 
-A integração do Claude neste repositório não tem permissão de escrita em Issues,
-então a reorganização não pôde ser feita direto no GitHub. O script faz a mesma
-coisa com o `gh` de quem o rodar.
+## O script
+
+Faz a reorganização com o `gh` de quem o rodar.
 
 ```bash
 # da raiz do repositório, com gh autenticado e permissão de escrita em Issues
@@ -60,16 +60,14 @@ com o mesmo título.
 
 | Título | Marco | Corpo |
 | --- | --- | --- |
-| Matrícula de alunos em turmas pelo Django admin (RF-12) | MVP | `corpos/nova-matricula.md` |
-| Agenda semanal do aluno, somente leitura (RF-03) | MVP | `corpos/nova-agenda-aluno.md` |
-| Turmas do professor com lista de alunos, somente leitura (RF-06) | MVP | `corpos/nova-turmas-professor.md` |
-| Comando de carga de dados fictícios para a demonstração | MVP | `corpos/nova-dados-ficticios.md` |
-| Portão: checklist obrigatório antes do primeiro aluno real | Portão | `corpos/nova-portao.md` |
+| #20 Matrícula de alunos em turmas pelo Django admin (RF-12) | MVP | `corpos/nova-matricula.md` |
+| #21 Agenda semanal do aluno, somente leitura (RF-03) | MVP | `corpos/nova-agenda-aluno.md` |
+| #22 Turmas do professor com lista de alunos, somente leitura (RF-06) | MVP | `corpos/nova-turmas-professor.md` |
+| #23 Comando de carga de dados fictícios para a demonstração | MVP | `corpos/nova-dados-ficticios.md` |
+| #24 Portão: checklist obrigatório antes do primeiro aluno real | Portão | `corpos/nova-portao.md` |
 
 ## Depois de rodar
 
 1. No quadro (Project 8): colocar as issues novas no quadro e preencher a
    Priority (P1 para as do MVP e do Portão, P2 para #2, #4, #13 e #17).
-2. Trocar "nova" pelos números reais na seção 11 de
-   `docs/processo-de-desenvolvimento.md`.
-3. Apagar esta pasta.
+2. Apagar esta pasta.

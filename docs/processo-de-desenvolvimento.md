@@ -203,8 +203,8 @@ issue entrega model, regra de negócio, view, template e teste, e tem um dono.
 | Dev | Fatia | Issues hoje |
 | :--- | :--- | :--- |
 | **João** (Tech Lead) | Fundação e núcleo de segurança | #8, #10, #11, #3, #1 |
-| **Enzo** | Entrada e interface | #6, #12, #5, agenda do aluno |
-| **Davi** | Domínio de turmas | #14, matrícula, turmas do professor |
+| **Enzo** | Entrada e interface | #6, #12, #5, #21 |
+| **Davi** | Domínio de turmas | #14, #20, #22 |
 
 Sugestão para as issues novas do MVP, a confirmar na revisão do quadro. A #13,
 a #2 e a #4 saíram do MVP e voltam para alguém quando o incremento começar.
@@ -256,8 +256,7 @@ linha de comando já corrompeu issues deste projeto. Prefira a interface web ou
 ## 11. Backlog atual
 
 Retrato de 15 / 12 / 2026, depois do replanejamento. A fonte da verdade é o
-quadro; esta tabela serve para leitura sem sair do repositório. As issues novas
-ainda não têm número: ver `docs/replanejamento-mvp/`.
+quadro; esta tabela serve para leitura sem sair do repositório.
 
 A numeração **não segue a ordem de execução**: as issues mudaram de número quando
 o repositório foi transferido para a organização.
@@ -277,17 +276,17 @@ o repositório foi transferido para a organização.
 | 1 | Perfis de Aluno e Professor com exclusão lógica (RF-10, LGPD) | João | P1 |
 | 16 | Cadastro de alunos e professores pelo Django admin (RF-10) | — | P1 |
 | 14 | Turma com professor, capacidade e horários semanais (RF-11) | Davi | P1 |
-| nova | Matrícula de alunos em turmas pelo Django admin (RF-12) | — | P1 |
-| nova | Agenda semanal do aluno, somente leitura (RF-03) | — | P1 |
-| nova | Turmas do professor com lista de alunos, somente leitura (RF-06) | — | P1 |
-| nova | Comando de carga de dados fictícios para a demonstração | — | P1 |
+| 20 | Matrícula de alunos em turmas pelo Django admin (RF-12) | — | P1 |
+| 21 | Agenda semanal do aluno, somente leitura (RF-03) | — | P1 |
+| 22 | Turmas do professor com lista de alunos, somente leitura (RF-06) | — | P1 |
+| 23 | Comando de carga de dados fictícios para a demonstração | — | P1 |
 | 11 | Definir e aplicar a licença open source (PA-03) | João | P2 |
 
 ### Portão - Antes de dados reais
 
 | # | Issue | Prioridade |
 | :-- | :--- | :--- |
-| nova | Portão: checklist obrigatório antes do primeiro aluno real — `aguarda-cliente` | P1 |
+| 24 | Portão: checklist obrigatório antes do primeiro aluno real — `aguarda-cliente` | P1 |
 | 15 | Responsável legal e consentimento de menor (LGPD-03) — `aguarda-cliente` | P1 |
 
 ### Incrementos
@@ -308,8 +307,8 @@ A issue #7 (configuração por ambiente) foi absorvida pela #9 e está fechada.
 2. **Depois da #8:** a #3 (João), a #12 (Enzo), a #1 (João) e a #14 (Davi, se a
    #18 confirmar a premissa de turmas).
 3. **Depois da #12 e da #3:** a #5 (login).
-4. **Depois da #1 e da #14:** a #16 e a matrícula.
-5. **Depois da matrícula:** o comando de dados fictícios e, em paralelo, as duas
-   telas de exibição (agenda do aluno e turmas do professor).
+4. **Depois da #1 e da #14:** a #16 e a matrícula (#20).
+5. **Depois da #20:** o comando de dados fictícios (#23) e, em paralelo, as duas
+   telas de exibição (#21 e #22).
 6. **MVP pronto:** login dos três papéis, telas de exibição e Django admin
    rodando com dados fictícios.
