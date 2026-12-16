@@ -60,10 +60,26 @@ Aviso: As premissas abaixo foram assumidas e ainda não confirmadas pelo dono do
 | LGPD-08 | Tráfego sempre em HTTPS; banco de produção não acessível publicamente |
 | LGPD-09 | Nomear o controlador dos dados (a academia) e o encarregado nos documentos públicos |
 
-## 5. Perguntas abertas
+## 5. Fase de cada requisito
+
+Replanejamento de 2026-12-15 (ver `docs/processo-de-desenvolvimento.md`, seção 2).
+Os IDs não mudam; só muda quando cada requisito é entregue.
+
+| Fase | Requisitos |
+| --- | --- |
+| MVP - Vitrine (dados fictícios) | RF-01 (só login e logout), RF-03, RF-06, RF-10, RF-11 e RF-12 pelo Django admin, RF-14; RNF-01, RNF-03, RNF-04, RNF-07, RNF-08, RNF-09; LGPD-01, LGPD-02 e LGPD-06 na modelagem |
+| Portão - Antes de dados reais | LGPD-01 a LGPD-09 completos; RNF-02, RNF-05, RNF-10 |
+| Inc. 1 - Presença | RF-07, RF-04 |
+| Inc. 2 - Evolução | RF-08, RF-09, RF-05 |
+| Inc. 3 - Conta do usuário | RF-01 (recuperação de senha), RF-02 |
+| Inc. 4 - Relatórios | RF-13; RNF-06 vale desde o MVP e é medido aqui no pior caso |
+| Inc. 5 - Cadastros por telas próprias | RF-10, RF-11, RF-12 por telas próprias, se o admin não bastar |
+
+## 6. Perguntas abertas
 
 - **PA-01:** Conteúdo exato da avaliação de evolução do RF-08 (campos e métricas a serem registrados).
 - **PA-02:** Idade mínima dos alunos e como a academia coleta hoje o consentimento dos responsáveis para alunos menores de 18 anos.
 - **PA-03:** Licença definitiva do projeto a ser formalizada com a academia.
 - **PA-04:** Identificação de quem é o encarregado de dados (DPO) nos termos do LGPD-09.
 - **PA-05:** Onde será realizado o deploy em produção (Render, Railway ou Fly.io) e qual provedor de e-mail transacional atenderá o RF-01.
+- **PA-07:** A partir de quando a academia quer usar dados reais de alunos, mesmo em teste. Define o prazo do marco Portão.

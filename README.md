@@ -5,7 +5,10 @@ acompanhamento da evolução dos alunos.
 
 ## Status
 
-Em preparação. Ambiente e documentação prontos; aplicação ainda não iniciada.
+Em desenvolvimento do **MVP - Vitrine**: login por papel e telas somente leitura
+(agenda do aluno, turmas do professor), cadastros pelo Django admin e dados
+fictícios. Nenhum dado real de aluno entra antes do marco "Portão". Plano em
+`docs/processo-de-desenvolvimento.md`, seção 2.
 
 ## Stack
 
