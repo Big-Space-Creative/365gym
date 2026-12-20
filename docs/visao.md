@@ -21,16 +21,38 @@ A plataforma atende a três papéis de usuário:
 
 ## 3. Escopo do MVP
 
-O Produto Mínimo Viável (MVP) contempla:
+Replanejado em 2026-12-15. O produto é entregue em etapas que já podem ser
+usadas: primeiro um MVP de exibição, depois incrementos sobre as mesmas telas.
+O detalhamento está em `docs/processo-de-desenvolvimento.md`, seção 2.
 
-- **Autenticação:** login com e-mail e senha, controle de acesso por papel e recuperação de senha por e-mail.
-- **Agenda de Turmas:** visualização de horários semanais e gestão de turmas.
-- **Controle de Presença:** realização de chamadas pelos professores e acompanhamento da frequência pelos alunos e administradores.
-- **Acompanhamento de Evolução:** registro e consulta de avaliações e observações técnicas/físicas dos alunos.
+### 3.1. MVP - Vitrine
 
-## 4. Fora de Escopo do MVP
+Telas **somente leitura**, com **dados fictícios**:
 
-Ficam explicitamente fora do escopo do MVP:
+- **Autenticação:** login e logout com e-mail e senha, com controle de acesso por papel.
+- **Aluno:** vê a própria agenda semanal.
+- **Professor:** vê as próprias turmas e os alunos de cada uma.
+- **Administrador:** cadastra alunos, professores, turmas e matrículas pelo painel admin do Django.
+
+### 3.2. Antes de dados reais
+
+Nenhum dado real de aluno entra na plataforma, nem em teste, antes de os
+requisitos de LGPD e a produção mínima (HTTPS, backup, log de erros) estarem
+atendidos. Esse é o marco "Portão".
+
+### 3.3. Incrementos até a versão completa
+
+- **Presença:** aulas por data, chamada pelo professor e frequência do aluno.
+- **Evolução:** avaliações e observações técnicas e físicas dos alunos.
+- **Conta do usuário:** recuperação de senha por e-mail e edição dos próprios dados.
+- **Relatórios:** frequência por turma e por período.
+- **Cadastros por telas próprias:** só se o painel admin do Django não bastar.
+
+A versão completa corresponde aos requisitos RF-01 a RF-14 de `docs/requisitos.md`.
+
+## 4. Fora de Escopo
+
+Ficam explicitamente fora do escopo, inclusive da versão completa:
 
 - Controle de pagamentos, cobranças, mensalidades e financeiro (a academia continua cobrando por fora).
 - Loja virtual ou comércio de produtos e equipamentos.
